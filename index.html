@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña hermosa</title>
+    <style>
+        :root {
+            --color-principal: #ff4d6d;
+            --color-secundario: #ff758f;
+            --color-fondo: #fff0f3;
+            --color-texto: #590d22;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 450px;
+            width: 85%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #ffccd5;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 { color: var(--color-principal); font-size: 1.6rem; margin-bottom: 15px; }
+        p { color: var(--color-texto); line-height: 1.6; font-size: 1.1rem; font-style: italic; }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--color-secundario), var(--color-principal));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        .firma {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--color-secundario);
+            font-weight: bold;
+        }
+
+        .decoracion { font-size: 2.2rem; margin-bottom: 10px; animation: latido 2.5s infinite; }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ffb3c1;
+            font-size: 18px;
+            animation: float up 6s linear infinite;
+            z-index: 1;
+            bottom: -10%;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaFondo" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/Rainy-Day-Sleep-Pianist.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="page active" id="p0">
+            <div class="decoracion" style="animation: none;">✨</div>
+            <h1>Para ti mi niña hermosa</h1>
+            <p>He preparado este pequeño recorrido para decirte lo que a veces las palabras no alcanzan a explicar...</p>
+            <button onclick="iniciarExperiencia()">Continuar ❤️</button>
+        </div>
+
+        <div class="page" id="p1">
+            <div class="decoracion">🌸</div>
+            <h1>Mi mayor fortuna</h1>
+            <p>Desde que llegaste, has llenado mis días de luz. Me enamora lo hermosa y lo inteligente que eres, no hay un solo día en el que no te piense y sonría.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(0)">Atrás</button>
+                <button onclick="changePage(2)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p2">
+            <div class="decoracion">☁️</div>
+            <h1>Tu esencia</h1>
+            <p>Amo la forma en que ves el mundo. Tu inteligencia me cautiva y esa calma que transmites es el refugio más bonito que he podido encontrar.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(1)">Atrás</button>
+                <button onclick="changePage(3)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p3">
+            <div class="decoracion">🌙</div>
+            <h1>Mi lugar seguro</h1>
+            <p>Esa paz que me das es todo lo que necesito para ser feliz. Estar contigo hace que el resto del mundo desaparezca y todo sea perfecto.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(2)">Atrás</button>
+                <button onclick="changePage(4)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p4">
+            <div class="decoracion">🖇️</div>
+            <h1>Presente en todo</h1>
+            <p>No importa lo que esté haciendo, siempre hay un pensamiento que me lleva a ti. Eres esa canción bonita que se queda grabada en la mente y el corazón.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(3)">Atrás</button>
+                <button onclick="changePage(5)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p5">
+            <div class="decoracion">🍀</div>
+            <h1>Un regalo de la vida</h1>
+            <p>A veces me detengo a pensar en lo afortunado que soy. Coincidir contigo ha sido lo mejor que me ha pasado en mucho tiempo.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(4)">Atrás</button>
+                <button onclick="changePage(6)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p6">
+            <div class="decoracion">💖</div>
+            <h1>Solo tú</h1>
+            <p>Eres mi niña consentida, la que con un solo mensaje me cambia el ánimo. Gracias por ser esa persona tan especial y única para mí.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(5)">Atrás</button>
+                <button onclick="changePage(7)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p7">
+            <div class="decoracion">🎨</div>
+            <h1>Inspiración</h1>
+            <p>Cada detalle de ti me inspira a ser mejor. Tu sonrisa es mi motivación favorita para empezar cada día con alegría.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(6)">Atrás</button>
+                <button onclick="changePage(8)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p8">
+            <div class="decoracion">⭐</div>
+            <h1>Mi deseo</h1>
+            <p>Si pudiera pedir un deseo hoy, sería simplemente verte sonreír siempre, porque tu felicidad es lo que más me importa en este mundo.</p>
+            <div class="nav-buttons">
+                <button onclick="changePage(7)">Atrás</button>
+                <button onclick="changePage(9)">Siguiente</button>
+            </div>
+        </div>
+
+        <div class="page" id="p9">
+            <div class="decoracion">🏩</div>
+            <h1>Te amo mi niña hermosa</h1>
+            <p>No sabes cuánto pienso en ti, lo mucho que te amo y lo que me importa es verte feliz. Gracias por llegar a mi vida.</p>
+            <span class="firma">ATT Jhon</span>
+            <div class="nav-buttons">
+                <button onclick="changePage(8)">Atrás</button>
+                <button onclick="changePage(0)">Volver a leer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let musicaIniciada = false;
+
+        function iniciarExperiencia() {
+            if (!musicaIniciada) {
+                let audio = document.getElementById("musicaFondo");
+                audio.volume = 0.3; 
+                audio.play();
+                musicaIniciada = true;
+            }
+            changePage(1);
+        }
+
+        function changePage(pageNum) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + pageNum).classList.add('active');
+        }
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            let size = Math.random() * 12 + 8;
+            heart.style.fontSize = size + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 500);
+    </script>
+</body>
+</html>
